@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a09">
+<title>Huzefa Kheti · Online Fitness Coach &amp; Bodybuilding Mentor</title>
+<meta name="description" content="Train anywhere with Huzefa Kheti — Online Fitness Coach &amp; Bodybuilding Mentor. Personalized online coaching, custom programs, nutrition guidance, and interactive 3D gym equipment guides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   HUZEFA KHETI — STUDIO EDITION
+   Calm, compact, photography-led. No rotating background loops.
+   ============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden;-webkit-text-size-adjust:100%;scroll-padding-top:66px}
+:root{
+  --bg:#090a09;--bg-2:#101210;--raised:#151815;--raised-2:#1c201b;
+  --text:#f4f3ee;--dim:#a0a198;--faint:#676a61;
+  --accent:#c8ff3d;--accent-2:#d9ff6b;--accent-dim:#8fb82c;
+  --line:rgba(244,243,238,.09);--line-2:rgba(244,243,238,.17);
+  --display:'Anton',Impact,'Arial Narrow',sans-serif;
+  --body:'Manrope',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+body{background:var(--bg);color:var(--text);font:14px/1.55 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.menu-open{overflow:hidden}
+::selection{background:var(--accent);color:#090a09}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip-link{position:fixed;top:-100px;left:14px;z-index:999;background:var(--accent);color:#090a09;padding:9px 14px;font-weight:800}
+.skip-link:focus{top:10px}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:0 clamp(16px,3.5vw,32px)}
+
+/* atmospheric 3D VFX backdrop + CSS 3D fallback */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 45% at 80% 15%,rgba(200,255,61,.09),transparent 72%),
+             radial-gradient(ellipse 50% 45% at 10% 80%,rgba(140,180,60,.06),transparent 72%)}
+#vfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:1;transition:opacity .4s ease}
+html.no-vfx #vfx,html.no-vfx .vfx-css{opacity:0}
+.vfx-css{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.9;transition:opacity .4s ease}
+.vfx-css::before{content:'';position:absolute;left:-50%;right:-50%;bottom:-30%;height:95%;
+  background-image:linear-gradient(rgba(200,255,61,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,61,.28) 1px,transparent 1px);
+  background-size:64px 64px;transform:perspective(560px) rotateX(66deg);transform-origin:50% 100%;
+  mask-image:linear-gradient(0deg,transparent 2%,#000 45%,transparent 95%);-webkit-mask-image:linear-gradient(0deg,transparent 2%,#000 45%,transparent 95%);
+  animation:gridDrift 16s linear infinite}
+@keyframes gridDrift{to{background-position:0 64px}}
+html.webgl-ready .vfx-css{display:none}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,footer{position:relative;z-index:1}
+main>section{padding:clamp(44px,5.2vw,68px) 0;border-bottom:1px solid var(--line);position:relative;background:rgba(9,10,9,.34)}
+main>section.alt{background:rgba(14,16,14,.44)}
+main>section.hero{padding:0;border-bottom:1px solid var(--line)}
+
+/* neon cursor + motion trail */
+#neonTrail{position:fixed;inset:0;width:100%;height:100%;z-index:145;pointer-events:none}
+#neonCursor{position:fixed;left:0;top:0;z-index:146;pointer-events:none;opacity:0;transition:opacity .2s}
+#neonCursor.on{opacity:1}
+#neonCursor .ring{position:absolute;width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;
+  transform:translate(-50%,-50%);box-shadow:0 0 14px rgba(200,255,61,.55),inset 0 0 10px rgba(200,255,61,.2);
+  transition:width .22s var(--ease),height .22s var(--ease),border-color .22s,box-shadow .22s}
+#neonCursor .core{position:absolute;width:7px;height:7px;border-radius:50%;background:#f4ffda;
+  transform:translate(-50%,-50%);box-shadow:0 0 8px var(--accent),0 0 20px var(--accent),0 0 42px rgba(200,255,61,.7)}
+#neonCursor.hot .ring{width:54px;height:54px;border-color:#f4ffda;
+  box-shadow:0 0 26px rgba(200,255,61,.85),inset 0 0 18px rgba(200,255,61,.35)}
+#neonCursor.hot .core{width:9px;height:9px}
+@media(pointer:fine){
+  body.neon-on,body.neon-on a,body.neon-on button,body.neon-on .card,body.neon-on .gear-stage{cursor:none}
+  body.neon-on input,body.neon-on textarea,body.neon-on select{cursor:auto}
+}
+
+/* typography & shared UI */
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.006em;line-height:1.02}
+h2{font-size:clamp(1.9rem,4.6vw,3rem)}
+h3{font-size:1.2rem}
+.kick{display:flex;align-items:center;gap:9px;color:var(--accent);font:700 .66rem/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px}
+.kick::before{content:'';width:18px;height:1px;background:var(--accent);flex:none}
+.sec-id{color:var(--faint);font:500 .64rem var(--mono);letter-spacing:.1em;margin-right:10px}
+.head{margin-bottom:22px}
+.head p{color:var(--dim);margin-top:9px;font-size:.92rem;max-width:560px}
+.lead{color:var(--dim);font-size:.94rem;max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;font-weight:800;font-size:.8rem;letter-spacing:.02em;border:1px solid var(--line-2);transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:var(--accent);color:#090a09;border-color:var(--accent)}
+.btn-p:hover{background:var(--accent-2)}
+.btn-o:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:9px 14px;font-size:.73rem}
+.tag{display:inline-flex;align-items:center;font:700 .62rem var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line-2);color:var(--dim)}
+.tag.lime{background:var(--accent);color:#090a09;border-color:var(--accent)}
+.card{background:var(--raised);border:1px solid var(--line);transition:border-color .2s}
+.card:hover{border-color:rgba(200,255,61,.3)}
+.no-img{background:repeating-linear-gradient(135deg,#1a1d19 0 12px,#131613 12px 24px);position:relative}
+.no-img::after{content:'HK';position:absolute;inset:0;display:grid;place-items:center;font:400 4rem var(--display);color:rgba(200,255,61,.12)}
+
+/* subtle 3D tilt for cards only (pointer devices) */
+.tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .22s var(--ease),border-color .2s}
+
+/* header */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:120}
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(9,10,9,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:58px;gap:14px}
+.brand{font-family:var(--display);font-size:1.08rem;letter-spacing:.02em;white-space:nowrap;display:flex;align-items:baseline;gap:6px}
+.brand span{color:var(--accent)}
+.brand small{font:500 .52rem var(--mono);color:var(--faint);letter-spacing:.12em;display:none}
+.nav-links{display:none;align-items:center;gap:20px}
+.nav-links a{font-size:.76rem;font-weight:700;color:var(--dim);transition:color .2s;padding:4px 0;position:relative}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links .nav-cta{background:var(--accent);color:#090a09;padding:9px 15px}
+.nav-links .nav-cta::after{display:none}
+.nav-links .nav-cta:hover{background:var(--accent-2);color:#090a09}
+.vfx-btn{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line-2);font:700 .6rem var(--mono);letter-spacing:.05em;color:var(--accent);transition:.2s}
+.vfx-btn:hover{border-color:var(--accent);background:rgba(200,255,61,.08)}
+.vfx-btn[aria-pressed="false"]{color:var(--faint);border-color:var(--line)}
+.hamburger{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--line-2)}
+.hamburger span{display:block;width:18px;height:2px;background:var(--text);transition:.2s var(--ease)}
+.hamburger.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:95;background:rgba(9,10,9,.98);padding:78px 22px 26px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s var(--ease);overflow-y:auto}
+.mobile-menu.open{transform:translateX(0)}
+.mobile-menu a.m-link{font-family:var(--display);font-size:1.7rem;text-transform:uppercase;padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.mobile-menu a.m-link span{font:500 .65rem var(--mono);color:var(--accent)}
+.mobile-menu .btn{margin-top:20px;padding:15px}
+.mobile-foot{margin-top:auto;padding-top:20px;color:var(--faint);font:500 .66rem var(--mono)}
+
+/* reveals */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .sp .w{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .5s,transform .6s var(--ease);transition-delay:calc(var(--i)*45ms)}
+.js .sp.in .w{opacity:1;transform:none}
+
+/* ---------- HERO: full-bleed studio photograph ---------- */
+.hero{
+  min-height:min(88vh,720px);display:flex;align-items:center;
+  background:#090a09 url('images/pose1.jpg') no-repeat right center;
+  background-size:auto 100%;
+  position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(9,10,9,.94) 0%,rgba(9,10,9,.92) 34%,rgba(9,10,9,.72) 58%,rgba(9,10,9,.24) 100%),
+             linear-gradient(0deg,rgba(9,10,9,.92) 0%,transparent 30%);}
+.hero .wrap{position:relative;z-index:1;padding-top:82px;padding-bottom:44px}
+.hero-copy{max-width:570px}
+.hero h1{font-size:clamp(2.9rem,8vw,5.4rem);line-height:.93}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{margin-top:16px;color:var(--dim);max-width:430px;font-size:.95rem}
+.who{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;max-width:430px}
+.who b{font-size:.94rem}
+.who span{color:var(--dim);font-size:.78rem}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-strip{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;border-top:1px solid var(--line);max-width:560px}
+.hero-strip div{padding:14px 22px 0 0;margin-right:22px;border-right:1px solid var(--line)}
+.hero-strip div:last-child{border-right:0}
+.hero-strip b{display:block;font:400 1.45rem var(--display);color:var(--accent);line-height:1}
+.hero-strip span{font:600 .62rem var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:899px){
+  .hero{background-size:cover;background-position:72% 18%}
+  .hero::before{background:linear-gradient(90deg,rgba(9,10,9,.92),rgba(9,10,9,.76)),linear-gradient(0deg,#090a09,rgba(9,10,9,.25))}
+}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;gap:clamp(20px,4vw,44px);align-items:center;grid-template-columns:1fr}
+.about-photo{border:1px solid var(--line-2);max-width:340px;aspect-ratio:3/4;overflow:hidden;position:relative;background:var(--raised)}
+.about-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.about-photo .caption{position:absolute;left:12px;bottom:10px;font:500 .6rem var(--mono);color:var(--accent);letter-spacing:.1em;background:rgba(9,10,9,.72);padding:4px 7px}
+.stat-list{margin-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.stat-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.stat-row b{font:400 1.35rem var(--display);color:var(--accent)}
+.stat-row span{font:600 .64rem var(--mono);color:var(--dim);letter-spacing:.05em;text-transform:uppercase;text-align:right}
+
+/* ---------- 3D GEAR LAB (only place with 3D, on-demand) ---------- */
+.gear-layout{display:grid;gap:16px}
+.gear-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}
+.gear-tab{text-align:left;padding:9px 11px;border:1px solid var(--line);background:var(--bg-2);transition:.2s}
+.gear-tab:hover{border-color:var(--line-2)}
+.gear-tab[aria-selected="true"]{border-color:var(--accent);background:rgba(200,255,61,.08)}
+.gear-tab .n{display:block;font:500 .56rem var(--mono);color:var(--faint);margin-bottom:3px}
+.gear-tab .t{font:700 .78rem var(--body);text-transform:none}
+.gear-tab[aria-selected="true"] .n{color:var(--accent)}
+.gear-stage{height:300px;position:relative;border:1px solid var(--line-2);background:radial-gradient(ellipse at 50% 48%,rgba(200,255,61,.07),#101210 68%);overflow:hidden;touch-action:pan-y;cursor:grab}
+.gear-stage:active{cursor:grabbing}
+.gear-stage::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px;opacity:.5}
+.hud{position:absolute;z-index:2;font:500 .58rem var(--mono);color:var(--faint);letter-spacing:.11em;text-transform:uppercase;pointer-events:none}
+.hud.tl{top:10px;left:12px}.hud.tr{top:10px;right:12px;color:var(--accent)}
+.hud.bl{bottom:10px;left:12px}.hud.br{bottom:10px;right:12px}
+.stage-fallback{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding:20px;color:var(--dim);font:600 .78rem var(--mono)}
+html.webgl-ready .stage-fallback{display:none}
+.gear-controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line-2);padding:7px 11px;font:700 .62rem var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--dim);transition:.2s}
+.chip:hover,.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:rgba(200,255,61,.07)}
+.gear-info{padding:18px 20px}
+.gear-info h3{font-size:1.65rem;margin:8px 0 4px}
+.gear-info .sub{color:var(--dim);font-size:.85rem;margin-bottom:12px}
+.gear-specs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.gear-cols{display:grid;gap:14px}
+.gear-cols h4{font:700 .62rem var(--mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.gear-cols ul{list-style:none;display:grid;gap:5px}
+.gear-cols li{font-size:.81rem;color:var(--dim);padding-left:14px;position:relative}
+.gear-cols li::before{content:'→';position:absolute;left:0;color:var(--accent)}
+.gear-cols.warn li::before{content:'!';color:#ff9d5c}
+
+/* ---------- SERVICES ---------- */
+.grid3{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);grid-template-columns:repeat(2,1fr)}
+.service{background:var(--bg-2);padding:18px 18px;transition:background .2s}
+.service:hover{background:var(--raised)}
+.service .num{font:500 .58rem var(--mono);color:var(--faint);display:block;margin-bottom:8px}
+.service .ic{font-size:1.2rem;display:block;margin-bottom:6px}
+.service h3{font-family:var(--body);text-transform:none;font-weight:800;font-size:.93rem;margin-bottom:4px}
+.service p{color:var(--dim);font-size:.8rem}
+
+/* ---------- TRANSFORMATION: FULL SIDE-BY-SIDE PHOTOS ---------- */
+.ba-grid{display:grid;grid-template-columns:1fr;gap:14px;max-width:860px}
+.ba-card{border:1px solid var(--line-2);background:var(--bg-2);display:flex;flex-direction:column}
+.ba-card img{width:100%;height:auto;display:block}
+.ba-card figcaption{padding:10px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font:700 .66rem var(--mono);letter-spacing:.12em;color:var(--accent)}
+.ba-card figcaption span{color:var(--faint);font-weight:500}
+.quote-row{margin-top:18px;border-left:2px solid var(--accent);padding-left:16px}
+.quote-row blockquote{font:400 clamp(1.25rem,3vw,1.8rem)/1.2 var(--display);text-transform:uppercase}
+.quote-row cite{display:block;margin-top:5px;font:500 .64rem var(--mono);color:var(--dim);font-style:normal}
+
+/* ---------- PROGRAMS + COMPACT QUIZ ---------- */
+.programs-grid{display:grid;gap:14px}
+.program{padding:20px;display:flex;flex-direction:column;position:relative;gap:8px}
+.program.f{border-color:rgba(200,255,61,.48);background:linear-gradient(155deg,rgba(35,44,12,.6),rgba(17,20,16,.95))}
+.program .bd{position:absolute;top:-10px;left:18px;background:var(--accent);color:#090a09;font:800 .58rem var(--mono);letter-spacing:.08em;padding:4px 10px;text-transform:uppercase}
+.program .pno{font:500 .58rem var(--mono);color:var(--faint)}
+.program h3{font-size:1.45rem}
+.program .desc{color:var(--dim);font-size:.82rem}
+.program .price{font:400 1rem var(--display);color:var(--accent);padding:9px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.program ul{list-style:none;flex:1;display:grid;gap:6px;margin:2px 0 8px}
+.program li{font-size:.81rem;display:flex;gap:8px}
+.program li::before{content:'✓';color:var(--accent);font-weight:900}
+.program .btn{width:100%}
+.quiz{margin-top:20px;border:1px solid var(--line-2);background:var(--bg-2);padding:18px 20px}
+.quiz-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:14px}
+.quiz-top h3{font-size:1.4rem}
+.quiz-top span{font:500 .62rem var(--mono);color:var(--accent);letter-spacing:.1em}
+.quiz-steps{display:grid;gap:14px}
+.quiz-q>label{display:block;font:700 .64rem var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1px solid var(--line-2);padding:7px 11px;font-weight:700;font-size:.76rem;color:var(--dim);transition:.2s}
+.opt:hover{border-color:var(--accent-dim);color:var(--text)}
+.opt[aria-pressed="true"]{background:var(--accent);color:#090a09;border-color:var(--accent)}
+.quiz-out{margin-top:14px;padding:14px 16px;border:1px solid rgba(200,255,61,.35);background:rgba(200,255,61,.06);display:none}
+.quiz-out.show{display:block}
+.quiz-out .res-tag{font:700 .6rem var(--mono);color:var(--accent);letter-spacing:.1em}
+.quiz-out h4{font:400 1.45rem var(--display);text-transform:uppercase;margin:4px 0 5px}
+.quiz-out p{color:var(--dim);font-size:.84rem;margin-bottom:11px}
+
+/* ---------- MACRO CALCULATOR ---------- */
+.tool{display:grid;gap:16px}
+.form-grid{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+.field{display:grid;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font:700 .62rem var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line-2);padding:9px 11px;font-size:.84rem;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field textarea{resize:vertical;min-height:92px}
+.field select option{background:#151815}
+.macro-out{display:grid;gap:12px;align-content:start}
+.macro-hero{border:1px solid var(--accent-dim);background:rgba(200,255,61,.07);padding:16px 18px}
+.macro-hero span{font:700 .62rem var(--mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.macro-hero strong{display:block;font:400 2.8rem var(--display);line-height:1;margin:4px 0}
+.macro-hero small{color:var(--dim);font-size:.74rem}
+.macro-bars{display:grid;gap:10px}
+.macro-row b{display:flex;justify-content:space-between;font:700 .7rem var(--mono);margin-bottom:5px}
+.macro-row b span{color:var(--accent)}
+.macro-bar{height:5px;background:rgba(244,243,238,.09)}
+.macro-bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .6s var(--ease)}
+.macro-bar.p i{background:var(--text)}.macro-bar.f i{background:#8fb82c}
+.disclaimer{font-size:.68rem;color:var(--faint);line-height:1.45}
+
+/* ---------- TESTIMONIALS ---------- */
+.testi-viewport{overflow:hidden}
+.testi-track{display:flex;transition:transform .5s var(--ease);--per-view:1}
+.testi-cell{flex:0 0 calc(100% / var(--per-view));padding:0 6px}
+.testi-card{padding:18px;height:100%;display:flex;flex-direction:column;gap:12px}
+.testi-stars{color:var(--accent);letter-spacing:.16em;font-size:.72rem}
+.testi-quote{font-size:.86rem;line-height:1.6;flex:1}
+.testi-foot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.testi-foot b{font-size:.84rem}
+.testi-foot span{font:700 .64rem var(--mono);color:var(--accent)}
+.testi-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px}
+.testi-dots{display:flex;gap:6px}
+.testi-dots button{width:7px;height:7px;background:var(--line-2);transition:.2s}
+.testi-dots button[aria-current="true"]{background:var(--accent);width:20px}
+.round-btn{width:36px;height:36px;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--accent);transition:.2s}
+.round-btn:hover{background:var(--accent);color:#090a09;border-color:var(--accent)}
+
+/* ---------- COMMUNITY ---------- */
+.community{text-align:center}
+.community .ig-handle{display:inline-block;font:400 clamp(2.2rem,6vw,3.8rem) var(--display);color:var(--accent);margin:8px 0 4px}
+.community .followers{font:700 .68rem var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.community p{margin:10px auto 16px;max-width:460px;color:var(--dim);font-size:.88rem}
+
+/* ---------- FAQ ---------- */
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;padding:14px 4px;font-weight:800;font-size:.9rem;transition:color .2s}
+.faq-q:hover{color:var(--accent)}
+.faq-q i{font:400 1.1rem var(--mono);color:var(--accent);transition:transform .2s}
+.faq-q[aria-expanded="true"] i{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s var(--ease)}
+.faq-a.open{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{color:var(--dim);font-size:.85rem;padding:0 4px 14px;max-width:720px}
+
+/* ---------- CONTACT ---------- */
+.contact-wrap{display:grid;gap:24px;align-items:start}
+.contact-list{display:grid;gap:8px;margin-top:18px}
+.contact-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:var(--bg-2);transition:.2s}
+.contact-card:hover{border-color:var(--accent-dim)}
+.contact-card svg{width:19px;height:19px;color:var(--accent);flex:none}
+.contact-card h4{font:800 .86rem var(--body);text-transform:none}
+.contact-card span{color:var(--dim);font-size:.78rem;display:block;word-break:break-all}
+.form-status{margin-top:9px;font:700 .74rem var(--mono);color:var(--accent);min-height:16px}
+.form-status.err{color:#ff9d5c}
+
+/* ---------- FOOTER ---------- */
+footer{padding:26px 0 20px;background:#060706}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}
+.ft b{font:400 1.3rem var(--display)}
+.ft small{display:block;color:var(--dim);font-size:.76rem;margin-top:3px}
+.ft-links{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.ft-links a{color:var(--dim);font-size:.8rem;transition:color .2s}
+.ft-links a:hover{color:var(--accent)}
+.copy{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);color:var(--faint);font:500 .66rem var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.to-top{position:fixed;right:14px;bottom:14px;z-index:90;width:38px;height:38px;border:1px solid var(--line-2);background:rgba(9,10,9,.9);color:var(--accent);display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--accent);color:#090a09}
+
+@media(min-width:700px){
+  .grid3{grid-template-columns:repeat(3,1fr)}
+  .programs-grid{grid-template-columns:repeat(2,1fr)}
+  .ba-grid{grid-template-columns:1fr 1fr}
+  .quiz-steps{grid-template-columns:repeat(3,1fr)}
+  .gear-layout{grid-template-columns:.9fr 1.1fr;align-items:stretch}
+  .gear-cols{grid-template-columns:1fr 1fr}
+  .tool{grid-template-columns:1.05fr .95fr}
+}
+@media(min-width:900px){
+  .brand small{display:inline}
+  .nav-links{display:flex}
+  .hamburger,.mobile-menu{display:none}
+  .hero .wrap{padding-top:96px;padding-bottom:56px}
+  .about-grid{grid-template-columns:320px 1fr;gap:36px}
+  .stat-list{grid-template-columns:1fr 1fr}
+  .programs-grid{grid-template-columns:repeat(3,1fr)}
+  .gear-stage{height:340px}
+  .contact-wrap{grid-template-columns:.82fr 1.18fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .rv,.js .rv.in,.js .sp .w{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="progress" aria-hidden="true"></div>
+<canvas id="vfx" aria-hidden="true"></canvas>
+<div class="vfx-css" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="neonTrail" aria-hidden="true"></canvas>
+<div id="neonCursor" aria-hidden="true"><span class="ring"></span><span class="core"></span></div>
+
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#top">HUZEFA <span>KHETI</span><small>ONLINE COACHING</small></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#gear">3D Gear Lab</a>
+      <a href="#coaching">Coaching</a>
+      <a href="#programs">Programs</a>
+      <a href="#results">Transformation</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#contact">Start Now ↗</a>
+    </nav>
+    <button class="vfx-btn" id="vfxBtn" type="button" aria-pressed="true" title="Toggle atmospheric 3D background" aria-label="Toggle atmospheric 3D background">VFX</button>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+  <a class="m-link" href="#about">About <span>01</span></a>
+  <a class="m-link" href="#gear">3D Gear Lab <span>02</span></a>
+  <a class="m-link" href="#coaching">Coaching <span>03</span></a>
+  <a class="m-link" href="#results">Transformation <span>04</span></a>
+  <a class="m-link" href="#programs">Programs <span>05</span></a>
+  <a class="m-link" href="#tools">Macro Calculator <span>06</span></a>
+  <a class="m-link" href="#testimonials">Testimonials <span>07</span></a>
+  <a class="m-link" href="#faq">FAQ <span>08</span></a>
+  <a class="btn btn-p" href="#contact">Start Your Transformation ↗</a>
+  <div class="mobile-foot">HUZEFA KHETI · MUMBAI, INDIA · @HUZEFA_KHETI</div>
+</div>
+
+<main id="main">
+  <!-- 01 · HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="kick rv">Strictly Online Coaching</div>
+        <h1 class="sp">Build your<br><em>strongest body.</em><br>Unlock potential.</h1>
+        <p class="hero-sub rv">Personalized online coaching &amp; bodybuilding mentorship — delivered remotely, built around your body, your goals, and your lifestyle.</p>
+        <div class="who rv"><b>Huzefa Kheti</b><span>Online Fitness Coach · Bodybuilding Mentor · 📍 Mumbai, India</span></div>
+        <div class="ctas rv">
+          <a class="btn btn-p" href="#contact">Apply for Coaching ↗</a>
+          <a class="btn btn-o" href="#gear">Explore 3D Gear Lab →</a>
+        </div>
+        <div class="hero-strip rv">
+          <div><b>30K+</b><span>Community</span></div>
+          <div><b>100%</b><span>Online Coaching</span></div>
+          <div><b>@huzefa_kheti</b><span>Instagram</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-photo tilt rv">
+        <img src="images/pose2.jpg" alt="Huzefa Kheti training portrait" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-img')">
+        <span class="caption">HUZEFA KHETI // MUMBAI</span>
+      </div>
+      <div>
+        <div class="kick rv"><span class="sec-id">01 /</span> About Huzefa</div>
+        <h2 class="rv">More than fitness.<br>It's a lifestyle.</h2>
+        <p class="lead rv" style="margin-top:12px">Online Fitness Coach &amp; Bodybuilding Mentor. Coaching is 100% remote — personalized guidance, not generic plans. Every program is built around your body, goals, and lifestyle.</p>
+        <p class="rv" style="color:var(--dim);font-size:.86rem;margin-top:8px">No cookie-cutter templates. No guesswork. Just a structured system, honest feedback, and the accountability to see it through — wherever you train.</p>
+        <div class="stat-list">
+          <div class="stat-row rv"><b data-count="30" data-suffix="K+">30K+</b><span>Community</span></div>
+          <div class="stat-row rv"><b>100% Online</b><span>Remote Coaching</span></div>
+          <div class="stat-row rv"><b>Personalized</b><span>Training &amp; Nutrition</span></div>
+          <div class="stat-row rv"><b>Mumbai</b><span>India · Worldwide</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · 3D GEAR LAB -->
+  <section id="gear" class="alt">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="kick"><span class="sec-id">02 /</span> Interactive Equipment Guides</div>
+        <h2>Know your tools.<br>Train with intent.</h2>
+        <p>Pick a piece of equipment to inspect it in 3D, then learn how to use it properly. Drag the model to rotate — nothing moves unless you interact.</p>
+      </div>
+      <div class="gear-layout">
+        <div>
+          <div class="gear-tabs" id="gearTabs" role="tablist" aria-label="Gym equipment"></div>
+          <div class="gear-stage" id="gearStage" aria-label="Interactive 3D equipment viewer">
+            <span class="hud tl">3D VIEWPORT // INTERACTIVE</span>
+            <span class="hud tr" id="hudName">BARBELL</span>
+            <span class="hud bl">DRAG TO ROTATE</span>
+            <span class="hud br" id="hudAngle">0°</span>
+            <div class="stage-fallback">3D viewer unavailable offline.<br><small style="color:var(--faint)">Connect to load Three.js, or browse the equipment guides beside it.</small></div>
+          </div>
+          <div class="gear-controls">
+            <button class="chip" id="spinBtn" type="button" aria-pressed="false">Auto-Rotate: Off</button>
+            <button class="chip" id="wireBtn" type="button" aria-pressed="false">Wireframe</button>
+            <button class="chip" id="resetBtn" type="button">Reset Angle</button>
+          </div>
+        </div>
+        <div class="card gear-info" id="gearInfo" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · MY JOURNEY (BOTH FULL PHOTOS) -->
+  <section id="results">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="kick"><span class="sec-id">03 /</span> My Journey</div>
+        <h2>My Transformation.</h2>
+        <p>“I didn't start with the physique you see today. Years of training, discipline, nutrition and consistency shaped my journey — and that experience is what I bring to every client.”</p>
+      </div>
+      <div class="ba-grid">
+        <figure class="ba-card tilt rv">
+          <img src="images/before.jpg" alt="Huzefa Kheti before his transformation" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-img')">
+          <figcaption>BEFORE <span>THE STARTING POINT</span></figcaption>
+        </figure>
+        <figure class="ba-card tilt rv">
+          <img src="images/after.jpg" alt="Huzefa Kheti after his transformation" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-img')">
+          <figcaption>AFTER <span>BUILT THROUGH CONSISTENCY</span></figcaption>
+        </figure>
+      </div>
+      <div class="quote-row rv">
+        <blockquote>“Your transformation starts when you stop making excuses.”</blockquote>
+        <cite>— HUZEFA KHETI · CONSISTENCY BEATS MOTIVATION</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · COACHING SERVICES -->
+  <section id="coaching" class="alt">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="kick"><span class="sec-id">04 /</span> What I Do</div>
+        <h2>Coaching built around your goals.</h2>
+      </div>
+      <div class="grid3">
+        <div class="service tilt rv"><span class="num">01</span><span class="ic">🏋️</span><h3>Personal Training</h3><p>Custom plans for your body &amp; lifestyle.</p></div>
+        <div class="service tilt rv"><span class="num">02</span><span class="ic">💪</span><h3>Bodybuilding Mentorship</h3><p>Build muscle &amp; train with purpose.</p></div>
+        <div class="service tilt rv"><span class="num">03</span><span class="ic">🥗</span><h3>Nutrition Guidance</h3><p>Practical strategies for real results.</p></div>
+        <div class="service tilt rv"><span class="num">04</span><span class="ic">🔥</span><h3>Transformation</h3><p>Fat loss, muscle gain, complete change.</p></div>
+        <div class="service tilt rv"><span class="num">05</span><span class="ic">🌎</span><h3>Online Coaching</h3><p>Complete coaching, fully remote — train from anywhere.</p></div>
+        <div class="service tilt rv"><span class="num">06</span><span class="ic">🤝</span><h3>Accountability</h3><p>Stay consistent with regular check-ins.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · PROGRAMS + QUIZ -->
+  <section id="programs">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="kick"><span class="sec-id">05 /</span> Programs</div>
+        <h2>Find your program.</h2>
+        <p>Every program is coached 100% online — plans, check-ins, and support delivered remotely.</p>
+      </div>
+      <div class="programs-grid">
+        <div class="card program tilt rv">
+          <span class="pno">TIER 01</span>
+          <h3>Starter</h3>
+          <p class="desc">Begin your fitness journey with structure.</p>
+          <div class="price">Contact for Pricing</div>
+          <ul><li>Personalized workout plan</li><li>Basic nutrition guidance</li><li>Training structure</li></ul>
+          <a class="btn btn-o" href="#contact" data-program="Starter">Get Started ↗</a>
+        </div>
+        <div class="card program f tilt rv">
+          <span class="bd">Most Popular</span>
+          <span class="pno">TIER 02</span>
+          <h3>Transformation</h3>
+          <p class="desc">Full commitment, full results.</p>
+          <div class="price">Contact for Pricing</div>
+          <ul><li>Personalized workout program</li><li>Custom nutrition guidance</li><li>Progress check-ins</li><li>Direct support</li></ul>
+          <a class="btn btn-p" href="#contact" data-program="Transformation">Start Now ↗</a>
+        </div>
+        <div class="card program tilt rv">
+          <span class="pno">TIER 03</span>
+          <h3>Elite Mentorship</h3>
+          <p class="desc">Advanced physique development.</p>
+          <div class="price">Contact for Pricing</div>
+          <ul><li>Advanced personalized training</li><li>Detailed nutrition strategy</li><li>Bodybuilding mentorship</li><li>Priority support</li></ul>
+          <a class="btn btn-o" href="#contact" data-program="Elite Mentorship">Apply ↗</a>
+        </div>
+      </div>
+      <div class="quiz rv" id="quiz">
+        <div class="quiz-top"><h3>Not sure which fits?</h3><span>60-SECOND PROGRAM FINDER</span></div>
+        <div class="quiz-steps" id="quizSteps"></div>
+        <div class="quiz-out" id="quizOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · MACRO CALCULATOR -->
+  <section id="tools" class="alt">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="kick"><span class="sec-id">06 /</span> Nutrition Guidance</div>
+        <h2>Know your numbers.</h2>
+        <p>A science-based starting estimate for daily calories and macros — then your coach fine-tunes it to your body and progress.</p>
+      </div>
+      <div class="tool">
+        <form class="card" id="macroForm" style="padding:18px 20px">
+          <div class="form-grid">
+            <div class="field"><label for="mSex">Sex</label><select id="mSex"><option value="male">Male</option><option value="female">Female</option></select></div>
+            <div class="field"><label for="mAge">Age (years)</label><input id="mAge" type="number" min="14" max="90" value="25" required></div>
+            <div class="field"><label for="mHeight">Height (cm)</label><input id="mHeight" type="number" min="120" max="230" value="175" required></div>
+            <div class="field"><label for="mWeight">Weight (kg)</label><input id="mWeight" type="number" min="35" max="200" value="72" required></div>
+            <div class="field full"><label for="mActivity">Activity Level</label><select id="mActivity">
+              <option value="1.2">Sedentary — desk job, little training</option>
+              <option value="1.375" selected>Light — 1–3 workouts / week</option>
+              <option value="1.55">Moderate — 3–5 workouts / week</option>
+              <option value="1.725">Active — 6–7 workouts / week</option>
+              <option value="1.9">Very Active — twice daily / physical job</option>
+            </select></div>
+            <div class="field full"><label for="mGoal">Goal</label><select id="mGoal">
+              <option value="fat">Fat Loss</option><option value="maintain" selected>Maintenance / Recomp</option><option value="muscle">Muscle Gain</option>
+            </select></div>
+          </div>
+          <button class="btn btn-p" type="submit" style="width:100%;margin-top:14px">Calculate My Macros →</button>
+          <p class="disclaimer" style="margin-top:10px">Mifflin–St Jeor estimate for informational use only. Not medical advice.</p>
+        </form>
+        <div class="macro-out" id="macroOut" aria-live="polite">
+          <div class="card macro-hero"><span>Estimated Daily Target</span><strong id="kcal">—</strong><small id="kcalSub">kilocalories / day</small></div>
+          <div class="card" style="padding:16px 18px">
+            <div class="macro-bars">
+              <div class="macro-row"><b>Protein <span id="pGrams">—</span></b><div class="macro-bar p"><i id="pBar"></i></div></div>
+              <div class="macro-row"><b>Carbohydrates <span id="cGrams">—</span></b><div class="macro-bar"><i id="cBar"></i></div></div>
+              <div class="macro-row"><b>Fats <span id="fGrams">—</span></b><div class="macro-bar f"><i id="fBar"></i></div></div>
+            </div>
+            <button class="btn btn-o btn-sm" id="sendMacros" type="button" style="width:100%;margin-top:16px">Include in Coaching Inquiry ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="kick"><span class="sec-id">07 /</span> Testimonials</div>
+        <h2>What clients say.</h2>
+      </div>
+      <div class="testimonials-carousel rv" id="carousel">
+        <div class="testi-viewport"><div class="testi-track" id="testiTrack">
+          <div class="testi-cell"><div class="card testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Earlier I was following random workouts and never stayed consistent. The structured plan made training much easier to follow, and I can actually see the difference now."</p><div class="testi-foot"><b>Rahul Sharma</b><span>Fat Loss</span></div></div></div>
+          <div class="testi-cell"><div class="card testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"I had tried gaining weight on my own but nothing stuck. The trainer helped adjust my diet and lifting routine, and for the first time I'm seeing real size on my arms and shoulders."</p><div class="testi-foot"><b>Priya Nair</b><span>Muscle Gain</span></div></div></div>
+          <div class="testi-cell"><div class="card testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Six months ago I couldn't run a single flight of stairs without getting winded. Now I lift at the gym four days a week and feel far more energetic through the day."</p><div class="testi-foot"><b>Arjun Mehta</b><span>Body Transformation</span></div></div></div>
+          <div class="testi-cell"><div class="card testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"I play football regularly and wanted to get stronger without adding too much bulk. The conditioning plan really improved my stamina and I'm holding my ground much better on the field."</p><div class="testi-foot"><b>Karan Deshmukh</b><span>Strength &amp; Conditioning</span></div></div></div>
+          <div class="testi-cell"><div class="card testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Office life had pushed my weight up steadily over the years. The balanced meal plans and simple daily habits helped me bring it under control without starving myself."</p><div class="testi-foot"><b>Sneha Iyer</b><span>Weight Management</span></div></div></div>
+          <div class="testi-cell"><div class="card testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"I've always trained on my own, but the competition prep guidance gave my training and diet much better structure. My posing and overall muscle definition have improved noticeably."</p><div class="testi-foot"><b>Vikram Singh</b><span>Bodybuilding</span></div></div></div>
+        </div></div>
+        <div class="testi-controls">
+          <button class="round-btn" id="testiPrev" type="button" aria-label="Previous testimonials">←</button>
+          <div class="testi-dots" id="testiDots" aria-label="Testimonial pages"></div>
+          <button class="round-btn" id="testiNext" type="button" aria-label="Next testimonials">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · COMMUNITY -->
+  <section class="community alt">
+    <div class="wrap">
+      <div class="kick rv" style="justify-content:center"><span class="sec-id">08 /</span> Join the Community</div>
+      <a class="ig-handle rv" href="https://www.instagram.com/huzefa_kheti/" target="_blank" rel="noopener">@huzefa_kheti</a>
+      <div class="followers rv">30K+ Followers</div>
+      <p class="rv">Workouts, training tips, bodybuilding motivation &amp; the fitness lifestyle — daily.</p>
+      <div class="rv"><a class="btn btn-p" href="https://www.instagram.com/huzefa_kheti/" target="_blank" rel="noopener">DM on Instagram ↗</a></div>
+    </div>
+  </section>
+
+  <!-- 10 · FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="kick"><span class="sec-id">09 /</span> Good Questions</div>
+        <h2>Before you start.</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false">Is coaching really 100% online? <i>+</i></button><div class="faq-a"><div><p>Yes. Programs, nutrition guidance, video form reviews, and check-ins are delivered remotely — you can train at any gym or from home, anywhere in the world.</p></div></div></div>
+        <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false">Do I need a gym membership? <i>+</i></button><div class="faq-a"><div><p>Not necessarily. Your plan is built around the equipment you actually have access to — a full commercial gym, a home dumbbell setup, or bodyweight and bands.</p></div></div></div>
+        <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false">Are the programs personalized? <i>+</i></button><div class="faq-a"><div><p>Always. No generic PDFs. Your training, nutrition, and progress tracking are built around your body, goals, schedule, and experience level, then adjusted from your check-ins.</p></div></div></div>
+        <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false">Which program should I pick? <i>+</i></button><div class="faq-a"><div><p>Use the 60-second Program Finder above for a quick recommendation, or email huzefakheti@gmail.com with your goals and training history and we'll match you to the right tier.</p></div></div></div>
+        <div class="faq-item rv"><button class="faq-q" type="button" aria-expanded="false">How do I get started? <i>+</i></button><div class="faq-a"><div><p>Fill in the coaching inquiry below or email directly. Share your goals, current routine, and availability — you'll get a clear next step and pricing details.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · CONTACT -->
+  <section id="contact" class="alt">
+    <div class="wrap contact-wrap">
+      <div>
+        <div class="kick rv"><span class="sec-id">10 /</span> Get in Touch</div>
+        <h2 class="rv">Ready to<br>transform?</h2>
+        <p class="lead rv" style="margin-top:12px">Stop guessing. Start online training with a structured plan and professional guidance from anywhere.</p>
+        <div class="contact-list">
+          <a class="contact-card rv" href="mailto:huzefakheti@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <div><h4>Email</h4><span>huzefakheti@gmail.com</span></div>
+          </a>
+          <a class="contact-card rv" href="https://www.instagram.com/huzefa_kheti/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            <div><h4>Instagram</h4><span>@huzefa_kheti · 30K+ Community</span></div>
+          </a>
+          <div class="contact-card rv">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><h4>Based In</h4><span>Mumbai, India · Coaching Worldwide</span></div>
+          </div>
+        </div>
+      </div>
+      <form class="card rv" id="contactForm" style="padding:18px 20px" novalidate>
+        <div class="kick">Coaching Inquiry</div>
+        <div class="form-grid">
+          <div class="field"><label for="cName">Your Name *</label><input id="cName" name="name" type="text" placeholder="e.g. Aarav" required autocomplete="name"></div>
+          <div class="field"><label for="cEmail">Your Email *</label><input id="cEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="email"></div>
+          <div class="field"><label for="cProgram">Interested In</label><select id="cProgram" name="program"><option>Starter</option><option selected>Transformation</option><option>Elite Mentorship</option><option>Not sure yet</option></select></div>
+          <div class="field"><label for="cGoal">Primary Goal</label><select id="cGoal" name="goal"><option>Fat Loss</option><option>Muscle Gain</option><option>Strength &amp; Conditioning</option><option>Bodybuilding / Competition Prep</option><option>General Fitness</option></select></div>
+          <div class="field full"><label for="cMsg">Tell me about you, your training &amp; schedule *</label><textarea id="cMsg" name="message" placeholder="Current routine, equipment available, injuries, and what you want to achieve..." required></textarea></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+          <button class="btn btn-p btn-sm" type="submit">Send Inquiry ↗</button>
+          <button class="btn btn-o btn-sm" type="button" id="copyBtn">Copy Message</button>
+        </div>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        <p class="disclaimer" style="margin-top:6px">Opens your email app with a pre-filled message to huzefakheti@gmail.com — no data is stored or sent to any server.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><b>HUZEFA KHETI</b><small>Online Fitness Coach · Bodybuilding Mentor · 📍 Mumbai, India</small></div>
+      <div class="ft-links">
+        <a href="https://www.instagram.com/huzefa_kheti/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="mailto:huzefakheti@gmail.com">huzefakheti@gmail.com</a>
+        <a href="#gear">3D Gear Lab</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="copy"><span>© 2026 Huzefa Kheti. All Rights Reserved.</span><span>BUILT FOR CONSISTENCY · 100% ONLINE COACHING</span></div>
+  </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer: fine)').matches;
+
+/* Header, progress, menu */
+const header=$('#siteHeader'), bar=$('#progress'), toTop=$('#toTop');
+function onScroll(){
+  const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(max>0?(y/max)*100:0)+'%';
+  toTop.classList.toggle('show',y>500);
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
+
+const ham=$('#hamburger'), menu=$('#mobileMenu');
+function setMenu(open){
+  menu.classList.toggle('open',open); ham.classList.toggle('active',open);
+  ham.setAttribute('aria-expanded',open); document.body.classList.toggle('menu-open',open);
+}
+ham.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+const navLinks=$$('.nav-links a[href^="#"]');
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const id='#'+e.target.id;
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id));
+}),{rootMargin:'-30% 0px -60% 0px'});
+$$('main>section[id]').forEach(s=>secObs.observe(s));
+
+/* Word-split hero headline + clean reveals */
+function splitWords(node,c){
+  Array.from(node.childNodes).forEach(k=>{
+    if(k.nodeType===3){
+      const f=document.createDocumentFragment();
+      k.textContent.split(/(\s+)/).forEach(w=>{
+        if(!w.trim()){f.append(w);return}
+        const sp=document.createElement('span');sp.className='w';sp.style.setProperty('--i',c.i++);sp.textContent=w;f.append(sp);
+      }); k.replaceWith(f);
+    } else if(k.nodeType===1&&k.tagName!=='BR') splitWords(k,c);
+  });
+}
+$$('.sp').forEach(h=>splitWords(h,{i:0}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; e.target.classList.add('in'); io.unobserve(e.target);
+}),{threshold:.1});
+$$('.rv,.sp').forEach(el=>{
+  if(el.classList.contains('rv')){
+    const idx=Array.from(el.parentElement.children).indexOf(el);
+    el.style.setProperty('--d',(idx%4)*60+'ms');
+  }
+  io.observe(el);
+});
+
+/* Subtle tilt on cards only */
+if(fine&&!reduced){
+  $$('.tilt').forEach(el=>{
+    el.addEventListener('mousemove',e=>{
+      const r=el.getBoundingClientRect();
+      el.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*8).toFixed(2)+'deg');
+      el.style.setProperty('--rx',((-(e.clientY-r.top)/r.height+.5)*8).toFixed(2)+'deg');
+    });
+    el.addEventListener('mouseleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
+  });
+}
+
+/* Neon cursor with velocity-reactive motion trail + click pulse */
+if(fine){
+  document.body.classList.add('neon-on');
+  const nCur=$('#neonCursor'), nRing=nCur.querySelector('.ring'), nCore=nCur.querySelector('.core');
+  const tr=$('#neonTrail'), ctx=tr.getContext('2d');
+  let W=innerWidth,H=innerHeight;
+  function sizeTrail(){W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio,2);tr.width=W*d;tr.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+  addEventListener('resize',sizeTrail);sizeTrail();
+  let tx=-100,ty=-100,cx=tx,cy=ty,rx=tx,ry=ty,last=0,raf=0,pts=[],bursts=[];
+  const hot='a,button,.opt,.gear-tab,.card,.gear-stage,.faq-q,input,select,textarea';
+  addEventListener('mousemove',e=>{
+    const now=performance.now(),px=e.clientX,py=e.clientY;
+    const speed=last?Math.min(Math.hypot(px-tx,py-ty)/(now-last)*12,3):0;
+    last=now;tx=px;ty=py;
+    nCur.classList.add('on');
+    nCur.classList.toggle('hot',!!e.target.closest(hot));
+    if(!reduced){pts.push({x:px,y:py,t:now,s:speed});if(pts.length>26)pts.shift()}
+    if(!raf)raf=requestAnimationFrame(tick);
+  },{passive:true});
+  addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='mouse'||reduced)return;
+    bursts.push({x:e.clientX,y:e.clientY,t:performance.now()});
+    if(!raf)raf=requestAnimationFrame(tick);
+  });
+  document.addEventListener('mouseleave',()=>{nCur.classList.remove('on');pts=[]});
+  function tick(){
+    raf=0;const now=performance.now();
+    ctx.clearRect(0,0,W,H);
+    cx+=(tx-cx)*.55;cy+=(ty-cy)*.55;rx+=(tx-rx)*.18;ry+=(ty-ry)*.18;
+    nCore.style.transform=`translate3d(${cx}px,${cy}px,0) translate(-50%,-50%)`;
+    nRing.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;
+    pts=pts.filter(p=>now-p.t<280);
+    if(pts.length>1){
+      ctx.lineCap='round';ctx.lineJoin='round';
+      for(let i=1;i<pts.length;i++){
+        const a=pts[i-1],b=pts[i],life=1-(now-b.t)/280;if(life<=0)continue;
+        const w=(1.4+b.s*2.2)*life;
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.shadowColor='rgba(200,255,61,.9)';ctx.shadowBlur=16;
+        ctx.strokeStyle=`rgba(200,255,61,${(.55*life).toFixed(3)})`;ctx.lineWidth=w;ctx.stroke();
+        ctx.shadowBlur=0;
+        ctx.strokeStyle=`rgba(244,255,218,${(.35*life).toFixed(3)})`;ctx.lineWidth=Math.max(.6,w*.28);ctx.stroke();
+      }
+    }
+    bursts=bursts.filter(b=>now-b.t<420);
+    bursts.forEach(b=>{
+      const p=(now-b.t)/420;
+      ctx.beginPath();ctx.arc(b.x,b.y,8+p*38,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(200,255,61,${((1-p)*.65).toFixed(3)})`;ctx.lineWidth=2*(1-p)+.5;
+      ctx.shadowColor='rgba(200,255,61,.8)';ctx.shadowBlur=14;ctx.stroke();ctx.shadowBlur=0;
+    });
+    if(pts.length||bursts.length||Math.hypot(tx-rx,ty-ry)>.4||Math.hypot(tx-cx,ty-cy)>.4)raf=requestAnimationFrame(tick);
+  }
+}
+
+/* Stat counter */
+const cntObs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,target=+el.dataset.count,suffix=el.dataset.suffix||'';
+  if(reduced){el.textContent=target+suffix;cntObs.unobserve(el);return}
+  let t0=0;
+  (function tick(ts){if(!t0)t0=ts;const p=clamp((ts-t0)/900,0,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3)))+suffix;if(p<1)requestAnimationFrame(tick)})(0);
+  cntObs.unobserve(el);
+}),{threshold:.4});
+$$('[data-count]').forEach(el=>cntObs.observe(el));
+
+/* 3D Gear Lab data */
+const GEAR=[
+  {key:'barbell',name:'Barbell',tag:'FREE WEIGHT · COMPOUND',level:'All Levels',
+   sub:'The backbone of strength training. Load heavy, move with control, build full-body power.',
+   muscles:['Chest','Back','Quads','Glutes','Shoulders','Triceps'],
+   cues:['Set the bar across the upper traps, not the neck','Brace your core before every rep','Keep the bar path close to your body','Control the descent — don’t bounce'],
+   mistakes:['Arching the lower back under load','Half reps with momentum','Uneven grip']},
+  {key:'dumbbell',name:'Dumbbells',tag:'FREE WEIGHT · UNILATERAL',level:'All Levels',
+   sub:'Versatile, joint-friendly, and great for correcting side-to-side imbalances.',
+   muscles:['Biceps','Shoulders','Chest','Triceps','Back','Legs'],
+   cues:['Move through a full, pain-free range','Keep wrists stacked over forearms','Lead presses with your chest','Pause briefly at the top'],
+   mistakes:['Swinging instead of lifting','Shrugging during curls','Too much weight too soon']},
+  {key:'kettlebell',name:'Kettlebell',tag:'CONDITIONING · POWER',level:'Intermediate',
+   sub:'Builds grip, core strength, and explosive hip power in one compact tool.',
+   muscles:['Glutes','Hamstrings','Core','Forearms','Shoulders'],
+   cues:['Hinge at the hips, neutral spine','Drive power from the hips, not arms','Keep the bell close to your body','Breathe out on the lift'],
+   mistakes:['Squatting a swing','Rounding the lower back','Letting the bell float away']},
+  {key:'bench',name:'Bench Press',tag:'COMPOUND · UPPER BODY',level:'All Levels',
+   sub:'The upper-body strength standard. Master your setup before adding plates.',
+   muscles:['Chest','Front Delts','Triceps'],
+   cues:['Plant feet flat, retract shoulder blades','Slight arch, glutes on the bench','Lower with control to lower chest','Drive the bar up and slightly back'],
+   mistakes:['Flaring elbows to 90°','Bouncing the bar','Lifting hips off the bench']},
+  {key:'band',name:'Resistance Bands',tag:'MOBILITY · ACCESSORY',level:'Beginner+',
+   sub:'Portable and ideal for warm-ups, activation, assistance, and travel days.',
+   muscles:['Glutes','Shoulders','Core','Rotator Cuff'],
+   cues:['Check for tears before use','Control the return — that’s the work','Keep tension through the movement','Anchor securely at waist height'],
+   mistakes:['Snapping back with no control','Over-stretching past rated length','Bands too light to challenge']}
+];
+const tabs=$('#gearTabs'), info=$('#gearInfo'), hudName=$('#hudName'), hudAngle=$('#hudAngle');
+let activeGear='barbell', autoSpin=false, wireframe=false, dragOffset=0;
+function emitGear(){document.dispatchEvent(new CustomEvent('gear:select',{detail:{model:activeGear,autoSpin,wireframe}}))}
+function renderGear(){
+  tabs.innerHTML=GEAR.map((g,i)=>`<button class="gear-tab" type="button" role="tab" aria-controls="gearInfo" aria-selected="${g.key===activeGear}" data-key="${g.key}"><span class="n">0${i+1}</span><span class="t">${g.name}</span></button>`).join('');
+  const g=GEAR.find(x=>x.key===activeGear);
+  hudName.textContent=g.name.toUpperCase();
+  info.innerHTML=`<span class="tag lime">${g.tag}</span><h3>${g.name}</h3><p class="sub">${g.sub}</p>
+    <div class="gear-specs"><span class="tag">LEVEL: ${g.level}</span><span class="tag">DRAG TO ROTATE</span></div>
+    <div class="gear-cols">
+      <div><h4>Primary Muscles</h4><div class="gear-specs">${g.muscles.map(m=>`<span class="tag">${m}</span>`).join('')}</div>
+        <h4 style="margin-top:14px">Form Cues</h4><ul>${g.cues.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+      <div class="gear-cols warn"><h4>Common Mistakes</h4><ul>${g.mistakes.map(m=>`<li>${m}</li>`).join('')}</ul></div>
+    </div>`;
+  tabs.querySelectorAll('.gear-tab').forEach(b=>b.addEventListener('click',()=>{
+    activeGear=b.dataset.key; dragOffset=0; hudAngle.textContent='0°'; renderGear();
+  }));
+  emitGear();
+}
+renderGear();
+const spinBtn=$('#spinBtn'),wireBtn=$('#wireBtn'),resetBtn=$('#resetBtn');
+spinBtn.addEventListener('click',()=>{autoSpin=!autoSpin;spinBtn.setAttribute('aria-pressed',autoSpin);spinBtn.textContent='Auto-Rotate: '+(autoSpin?'On':'Off');emitGear()});
+wireBtn.addEventListener('click',()=>{wireframe=!wireframe;wireBtn.setAttribute('aria-pressed',wireframe);emitGear()});
+resetBtn.addEventListener('click',()=>{dragOffset=0;hudAngle.textContent='0°';document.dispatchEvent(new CustomEvent('gear:rotate',{detail:0}))});
+
+const stage=$('#gearStage');let sDrag=false,lastX=0;
+stage.addEventListener('pointerdown',e=>{sDrag=true;lastX=e.clientX;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!sDrag)return;dragOffset+=(e.clientX-lastX)*.012;lastX=e.clientX;
+  hudAngle.textContent=Math.round((dragOffset*180/Math.PI)%360)+'°';
+  document.dispatchEvent(new CustomEvent('gear:rotate',{detail:dragOffset}));});
+stage.addEventListener('pointerup',()=>{sDrag=false});
+stage.addEventListener('pointercancel',()=>{sDrag=false});
+
+/* Program Finder */
+const QUIZ=[
+  {q:'01 / Primary Goal',key:'goal',opts:[['fat','Fat Loss'],['muscle','Muscle Gain'],['strength','Strength & Conditioning'],['physique','Bodybuilding / Prep']]},
+  {q:'02 / Experience',key:'level',opts:[['beginner','Beginner'],['intermediate','Intermediate'],['advanced','Advanced']]},
+  {q:'03 / Training Setup',key:'setup',opts:[['home','Home Setup'],['gym','Commercial Gym']]}
+];
+const ans={};
+function renderQuiz(){
+  $('#quizSteps').innerHTML=QUIZ.map(s=>`<div class="quiz-q"><label>${s.q}</label><div class="opts">
+    ${s.opts.map(([v,t])=>`<button class="opt" type="button" data-key="${s.key}" data-val="${v}" aria-pressed="${ans[s.key]===v}">${t}</button>`).join('')}
+  </div></div>`).join('');
+  $$('.opt').forEach(b=>b.addEventListener('click',()=>{ans[b.dataset.key]=b.dataset.val;renderQuiz();if(Object.keys(ans).length===QUIZ.length)showResult()}));
+}
+function showResult(){
+  let rec,why;
+  if(ans.level==='advanced'||ans.goal==='physique'){rec='Elite Mentorship';why='Your experience or physique goal calls for advanced programming, detailed nutrition strategy, and direct bodybuilding mentorship.'}
+  else if(ans.level==='beginner'&&ans.setup==='home'){rec='Starter';why='A personalized home-friendly plan plus the fundamentals will build momentum and rock-solid habits from day one.'}
+  else{rec='Transformation';why='You want a complete structured reset — personalized training, custom nutrition, check-ins, and direct accountability.'}
+  $('#quizOut').classList.add('show');
+  $('#quizOut').innerHTML=`<span class="res-tag">YOUR MATCH // 100% ONLINE</span><h4>${rec}</h4><p>${why}</p>
+    <button class="btn btn-p btn-sm" type="button" id="applyRec">Apply for ${rec} ↗</button>`;
+  $('#applyRec').addEventListener('click',()=>{
+    $('#cProgram').value=rec;
+    $('#cGoal').selectedIndex=ans.goal==='fat'?0:ans.goal==='muscle'?1:ans.goal==='strength'?2:3;
+    $('#cMsg').value=`Hi Huzefa, I used the Program Finder and I'm interested in ${rec}. Goal: ${ans.goal}, Experience: ${ans.level}, Training setup: ${ans.setup}.\n\nMy current routine and schedule: `;
+    $('#contact').scrollIntoView({behavior:reduced?'auto':'smooth'});
+    setTimeout(()=>$('#cName').focus({preventScroll:true}),450);
+  });
+}
+renderQuiz();
+$$('[data-program]').forEach(a=>a.addEventListener('click',()=>{$('#cProgram').value=a.dataset.program}));
+
+/* Macro Calculator */
+let macroText='';
+$('#macroForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const sex=$('#mSex').value,age=+$('#mAge').value,cm=+$('#mHeight').value,kg=+$('#mWeight').value;
+  const act=+$('#mActivity').value,goal=$('#mGoal').value;
+  if(!(age>=14&&age<=90&&cm>=120&&cm<=230&&kg>=35&&kg<=200))return;
+  const tdee=(10*kg+6.25*cm-5*age+(sex==='male'?5:-161))*act;
+  const cal=Math.round(tdee*(goal==='fat'?.82:goal==='muscle'?1.12:1)/10)*10;
+  const pro=Math.round(kg*(goal==='muscle'?2:goal==='fat'?1.8:1.6)), fat=Math.round(kg*.8);
+  const carb=Math.max(0,Math.round((cal-pro*4-fat*9)/4));
+  $('#kcal').textContent=cal.toLocaleString();
+  $('#kcalSub').textContent=`kcal / day · ${goal==='fat'?'Fat Loss':goal==='muscle'?'Muscle Gain':'Maintenance'} (TDEE ≈ ${Math.round(tdee)})`;
+  $('#pGrams').textContent=pro+'g';$('#cGrams').textContent=carb+'g';$('#fGrams').textContent=fat+'g';
+  $('#pBar').style.width=clamp(pro*4/cal*100,0,100)+'%';
+  $('#cBar').style.width=clamp(carb*4/cal*100,0,100)+'%';
+  $('#fBar').style.width=clamp(fat*9/cal*100,0,100)+'%';
+  macroText=`Estimated macros (${sex}, ${age}y, ${cm}cm, ${kg}kg, ${goal}): ${cal} kcal/day — Protein ${pro}g, Carbs ${carb}g, Fats ${fat}g.`;
+});
+$('#macroForm').requestSubmit();
+$('#sendMacros').addEventListener('click',()=>{
+  if(!macroText)return;
+  $('#cMsg').value=($('#cMsg').value.trim()?$('#cMsg').value.trim()+'\n\n':'')+macroText+'\n\n';
+  $('#contact').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  $('#formStatus').textContent='Macro estimate added to your inquiry.';
+  $('#formStatus').classList.remove('err');
+});
+
+/* Testimonials */
+const track=$('#testiTrack'),cells=$$('.testi-cell'),dots=$('#testiDots');
+let ti=0,perView=1,autoTimer=null;
+const maxIndex=()=>Math.max(0,cells.length-perView);
+function updateCarousel(animate=true){
+  track.style.setProperty('--per-view',perView);
+  track.style.transition=animate&&!reduced?'transform .5s cubic-bezier(.22,.61,.36,1)':'none';
+  track.style.transform=`translateX(-${ti*(100/perView)}%)`;
+  dots.innerHTML=Array.from({length:maxIndex()+1},(_,i)=>`<button type="button" aria-label="Go to testimonial page ${i+1}" aria-current="${i===ti}"></button>`).join('');
+  dots.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{ti=i;updateCarousel();restartAuto()}));
+}
+function restartAuto(){clearInterval(autoTimer);if(reduced)return;autoTimer=setInterval(()=>{ti=ti>=maxIndex()?0:ti+1;updateCarousel()},7000)}
+function recalc(){
+  perView=matchMedia('(min-width:900px)').matches?3:matchMedia('(min-width:640px)').matches?2:1;
+  ti=clamp(ti,0,maxIndex());updateCarousel(false);
+}
+$('#testiPrev').addEventListener('click',()=>{ti=ti<=0?maxIndex():ti-1;updateCarousel();restartAuto()});
+$('#testiNext').addEventListener('click',()=>{ti=ti>=maxIndex()?0:ti+1;updateCarousel();restartAuto()});
+let swX=0,sw=false;const vp=$('.testi-viewport');
+vp.addEventListener('pointerdown',e=>{swX=e.clientX;sw=true});
+vp.addEventListener('pointerup',e=>{if(!sw)return;sw=false;const d=e.clientX-swX;if(Math.abs(d)>40){ti=clamp(ti+(d<0?1:-1),0,maxIndex());updateCarousel();restartAuto()}});
+$('#carousel').addEventListener('mouseenter',()=>clearInterval(autoTimer));
+$('#carousel').addEventListener('mouseleave',restartAuto);
+recalc();restartAuto();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(recalc,140)});
+
+/* FAQ */
+$$('.faq-q').forEach(b=>b.addEventListener('click',()=>{
+  const open=b.getAttribute('aria-expanded')==='true';
+  $$('.faq-q').forEach(x=>{x.setAttribute('aria-expanded','false');x.nextElementSibling.classList.remove('open')});
+  if(!open){b.setAttribute('aria-expanded','true');b.nextElementSibling.classList.add('open')}
+}));
+
+/* Contact form */
+function buildBody(){
+  return `Name: ${$('#cName').value.trim()}\nEmail: ${$('#cEmail').value.trim()}\nProgram: ${$('#cProgram').value}\nGoal: ${$('#cGoal').value}\n\n${$('#cMsg').value.trim()}`;
+}
+$('#contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#cName').value.trim(),mail=$('#cEmail').value.trim(),msg=$('#cMsg').value.trim(),st=$('#formStatus');
+  st.classList.remove('err');
+  if(!n||!mail||!msg){st.classList.add('err');st.textContent='Please fill in your name, email and message.';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){st.classList.add('err');st.textContent='Please enter a valid email address.';return}
+  st.textContent='Opening your email app with your inquiry…';
+  location.href=`mailto:huzefakheti@gmail.com?subject=${encodeURIComponent(`Online Coaching Inquiry — ${$('#cProgram').value} — ${n}`)}&body=${encodeURIComponent(buildBody())}`;
+});
+$('#copyBtn').addEventListener('click',async()=>{
+  const st=$('#formStatus');st.classList.remove('err');
+  try{await navigator.clipboard.writeText(buildBody());st.textContent='Message copied — paste it into an email to huzefakheti@gmail.com.'}
+  catch{st.classList.add('err');st.textContent='Clipboard blocked here — use Send Inquiry instead.'}
+});
+/* Atmospheric 3D VFX toggle */
+const vfxBtn=$('#vfxBtn');
+vfxBtn.addEventListener('click',()=>{
+  const off=document.documentElement.classList.toggle('no-vfx');
+  vfxBtn.setAttribute('aria-pressed',!off);
+  document.dispatchEvent(new CustomEvent('vfx:toggle',{detail:!off}));
+});
+window.HK_GEAR={get model(){return activeGear},get autoSpin(){return autoSpin},get wireframe(){return wireframe},get offset(){return dragOffset}};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+if(!window.THREE)return;
+const T=THREE, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('webgl-ready');
+const stage=document.getElementById('gearStage');
+
+const M={
+  steel:new T.MeshStandardMaterial({color:0xc9ccc2,metalness:.92,roughness:.24}),
+  dark:new T.MeshStandardMaterial({color:0x4c5048,metalness:.78,roughness:.38}),
+  rubber:new T.MeshStandardMaterial({color:0x191c18,metalness:.08,roughness:.84}),
+  lime:new T.MeshStandardMaterial({color:0xc8ff3d,metalness:.25,roughness:.36,emissive:0x3b5a00,emissiveIntensity:.42}),
+  grip:new T.MeshStandardMaterial({color:0x262924,metalness:.3,roughness:.75})
+};
+const cyl=(r,h,s,m)=>{const o=new T.Mesh(new T.CylinderGeometry(r,r,h,s),m);o.rotation.z=Math.PI/2;return o};
+const at=(o,x,y,z)=>{o.position.set(x||0,y||0,z||0);return o};
+
+function build(key){
+  const g=new T.Group();
+  if(key==='barbell'){
+    g.add(cyl(.055,7.4,20,M.steel));
+    [-1,1].forEach(s=>{
+      g.add(at(cyl(.105,1.15,20,M.dark),s*3.05));
+      g.add(at(cyl(.14,.14,20,M.steel),s*2.45));
+      [[2.05,1.2,M.rubber],[2.3,1.2,M.rubber],[2.55,.92,M.rubber]].forEach(p=>g.add(at(cyl(p[1],.22,40,p[2]),s*p[0])));
+      g.add(at(cyl(1.23,.035,40,M.lime),s*2.17));
+      g.add(at(cyl(.95,.035,40,M.lime),s*2.55));
+      g.add(at(cyl(.115,.16,20,M.steel),s*3.58));
+    });
+  } else if(key==='dumbbell'){
+    g.add(cyl(.105,2.15,18,M.steel));
+    [-1,1].forEach(s=>{
+      g.add(at(cyl(.76,.52,6,M.rubber),s*1.22));
+      g.add(at(cyl(.78,.05,6,M.lime),s*.96));
+      g.add(at(cyl(.52,.12,6,M.dark),s*1.52));
+    });
+    [-.4,-.15,.15,.4].forEach(x=>g.add(at(cyl(.115,.05,16,M.grip),x)));
+  } else if(key==='kettlebell'){
+    const body=new T.Mesh(new T.SphereGeometry(1,32,24),M.rubber);body.scale.set(1,.95,1);body.position.y=-.35;g.add(body);
+    const handle=new T.Mesh(new T.TorusGeometry(.62,.14,14,36),M.dark);handle.position.y=.95;g.add(handle);
+    const ring=new T.Mesh(new T.TorusGeometry(.94,.045,10,40),M.lime);ring.rotation.x=Math.PI/2;ring.position.y=-.35;g.add(ring);
+    g.add(at(cyl(.78,.16,32,M.rubber),0,-1.22,0));
+  } else if(key==='bench'){
+    const box=(w,h,d,m,x,y,z)=>g.add(at(new T.Mesh(new T.BoxGeometry(w,h,d),m),x,y,z));
+    box(2.3,.26,1,M.rubber,.95,0,0);box(2.24,.04,.92,M.lime,.95,.15,0);
+    const back=new T.Mesh(new T.BoxGeometry(2.1,.26,1),M.rubber);back.position.set(-1.05,.56,0);back.rotation.z=.52;g.add(back);
+    const trim=new T.Mesh(new T.BoxGeometry(2.04,.04,.92),M.lime);trim.position.set(-1.05,.7,0);trim.rotation.z=.52;g.add(trim);
+    [[1.85,-.55,.38],[1.85,-.55,-.38],[-.35,-.55,.38],[-.35,-.55,-.38]].forEach(p=>box(.14,1.05,.14,M.steel,p[0],p[1],p[2]));
+    box(.14,.12,1.25,M.steel,1.85,-1.08,0);box(.14,.12,1.25,M.steel,-.35,-1.08,0);
+  } else if(key==='band'){
+    const outer=new T.Mesh(new T.TorusGeometry(1.05,.11,12,48),M.lime);outer.scale.set(1.35,1,.5);g.add(outer);
+    const inner=new T.Mesh(new T.TorusGeometry(.72,.06,10,40),M.rubber);inner.scale.set(1.35,1,.5);g.add(inner);
+    [-1.65,1.65].forEach(x=>{
+      g.add(at(cyl(.15,.7,16,M.rubber),x,0,0));
+      g.add(at(new T.Mesh(new T.TorusGeometry(.16,.035,8,20),M.steel),x+(x>0?.38:-.38),0,0));
+    });
+  }
+  return g;
+}
+const SCALE={barbell:.74,dumbbell:1.25,kettlebell:1.2,bench:.9,band:.85};
+
+const canvas=document.createElement('canvas');
+canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none';
+stage.appendChild(canvas);
+const R=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new T.Scene(), C=new T.PerspectiveCamera(38,1,.1,100);C.position.z=8.5;
+S.add(new T.AmbientLight(0xffffff,.62));
+S.add(new T.HemisphereLight(0xeef4e0,0x151812,.55));
+const pl=new T.PointLight(0xc8ff3d,2.1,40);pl.position.set(-4,4,6);S.add(pl);
+const dl=new T.DirectionalLight(0xffffff,1.0);dl.position.set(5,4,6);S.add(dl);
+const rl=new T.PointLight(0x88aa44,.9,30);rl.position.set(4,-3,3);S.add(rl);
+
+const models={};
+Object.keys(SCALE).forEach(k=>{const p=new T.Group();p.add(build(k));p.visible=false;S.add(p);models[k]={pivot:p,k:0}});
+
+let target=window.HK_GEAR.model, autoSpin=window.HK_GEAR.autoSpin, spin=0, drag=window.HK_GEAR.offset, visible=true, raf=0;
+function size(){
+  const w=Math.max(stage.clientWidth,1),h=Math.max(stage.clientHeight,1);
+  R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();requestFrame();
+}
+function frame(){
+  raf=0; if(!visible)return;
+  let anim=false;
+  if(autoSpin&&!reduced){spin+=.007;anim=true}
+  for(const k in models){
+    const m=models[k], to=(k===target?1:0);
+    if(Math.abs(to-m.k)>.004){m.k+=(to-m.k)*.16;anim=true}else m.k=to;
+    m.pivot.visible=m.k>.01;
+    const fit=Math.min(stage.clientWidth/520,stage.clientHeight/340,1.25);
+    m.pivot.scale.setScalar(Math.max(m.k,.001)*SCALE[k]*.82*fit);
+    m.pivot.rotation.y=spin+drag;
+    m.pivot.rotation.x=.26;
+    m.pivot.rotation.z=-.06;
+  }
+  R.render(S,C);
+  if(anim)requestFrame();
+}
+function requestFrame(){if(!raf&&visible)raf=requestAnimationFrame(frame)}
+
+document.addEventListener('gear:select',e=>{
+  target=e.detail.model;autoSpin=e.detail.autoSpin;
+  Object.values(M).forEach(m=>{m.wireframe=!!e.detail.wireframe});
+  requestFrame();
+});
+document.addEventListener('gear:rotate',e=>{drag=e.detail;requestFrame()});
+new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting;if(visible)requestFrame()}),{threshold:.02}).observe(stage);
+addEventListener('resize',size);
+if('ResizeObserver' in window)new ResizeObserver(size).observe(stage);
+size();
+
+/* ---------- Visible 3D VFX background ----------
+   Animated lime wireframe performance landscape + vertical stadium light beams +
+   drifting light particles + cursor-reactive ripple & spotlight. No spinning gear. */
+(function(){
+  const cv=document.getElementById('vfx');
+  const vr=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});
+  vr.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  const vs=new T.Scene(); vs.fog=new T.FogExp2(0x090a09,.032);
+  const vc=new T.PerspectiveCamera(54,1,.1,90); vc.position.set(0,1.2,12);
+
+  /* soft radial sprite for haze & particles */
+  const tc=document.createElement('canvas'); tc.width=tc.height=128;
+  const cx=tc.getContext('2d'), g=cx.createRadialGradient(64,64,0,64,64,64);
+  g.addColorStop(0,'rgba(255,255,255,1)');
+  g.addColorStop(.22,'rgba(225,255,160,.75)');
+  g.addColorStop(.55,'rgba(175,235,85,.2)');
+  g.addColorStop(1,'rgba(0,0,0,0)');
+  cx.fillStyle=g; cx.fillRect(0,0,128,128);
+  const tex=new T.CanvasTexture(tc);
+
+  /* vertical light columns — premium gym/studio lighting */
+  const beams=[];
+  [[-13,-1,-28,4,26,.22],[13,0,-30,4,26,.18],[0,3,-36,6,30,.12],[-24,2,-38,3,22,.1],[24,1,-38,3,22,.1]].forEach(p=>{
+    const m=new T.SpriteMaterial({map:tex,color:0xc8ff3d,transparent:true,opacity:p[5],depthWrite:false,blending:T.AdditiveBlending});
+    const s=new T.Sprite(m); s.position.set(p[0],p[1],p[2]); s.scale.set(p[3],p[4],1); vs.add(s); beams.push({s,base:p[5]});
+  });
+  [[-6,4,-22,20,.16],[9,-3,-24,22,.13]].forEach(p=>{
+    const m=new T.SpriteMaterial({map:tex,color:0xc8ff3d,transparent:true,opacity:p[4],depthWrite:false,blending:T.AdditiveBlending});
+    const s=new T.Sprite(m); s.position.set(p[0],p[1],p[2]); s.scale.set(p[3],p[3]*.65,1); vs.add(s); beams.push({s,base:p[4]});
+  });
+
+  /* animated 3D wireframe landscape */
+  const GW=80, GD=48, SX=54, SZ=32;
+  const geo=new T.PlaneGeometry(GW,GD,SX,SZ); geo.rotateX(-Math.PI/2);
+  const terrain=new T.Mesh(geo,new T.MeshBasicMaterial({color:0xc8ff3d,wireframe:true,transparent:true,opacity:.42,depthWrite:false}));
+  terrain.position.set(0,-6.4,-24); vs.add(terrain);
+  const geo2=new T.PlaneGeometry(GW,GD,18,12); geo2.rotateX(-Math.PI/2);
+  const lattice=new T.Mesh(geo2,new T.MeshBasicMaterial({color:0x5f7248,wireframe:true,transparent:true,opacity:.24,depthWrite:false}));
+  lattice.position.set(0,-6.9,-24); vs.add(lattice);
+
+  /* drifting light particles */
+  const N=240, pos=new Float32Array(N*3), spd=new Float32Array(N);
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*44;pos[i*3+1]=(Math.random()-.5)*22;pos[i*3+2]=-Math.random()*34+5;spd[i]=Math.random()*.004+.001}
+  const pg=new T.BufferGeometry(); pg.setAttribute('position',new T.BufferAttribute(pos,3));
+  const pm=new T.PointsMaterial({map:tex,size:.42,transparent:true,opacity:.78,depthWrite:false,blending:T.AdditiveBlending,sizeAttenuation:true,color:0xd9ff8a});
+  vs.add(new T.Points(pg,pm));
+
+  /* cursor-reactive 3D spotlight */
+  const spot=new T.Sprite(new T.SpriteMaterial({map:tex,color:0xc8ff3d,transparent:true,opacity:.26,depthWrite:false,blending:T.AdditiveBlending}));
+  spot.scale.set(11,11,1); vs.add(spot);
+
+  let mx=0,my=0,px=0,py=0,on=true,vfr=0,scrollN=0;
+  addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2},{passive:true});
+  addEventListener('scroll',()=>{scrollN=scrollY/Math.max(document.documentElement.scrollHeight-innerHeight,1)},{passive:true});
+  document.addEventListener('vfx:toggle',e=>{on=e.detail;if(on)resize()});
+  function resize(){
+    vr.setSize(innerWidth,innerHeight,false); vc.aspect=innerWidth/innerHeight; vc.updateProjectionMatrix();
+    if(on)request();
+  }
+  function tick(){
+    vfr=0; if(!on||document.hidden)return;
+    const t=performance.now()*.001;
+    px+=(mx-px)*.05; py+=(my-py)*.05;
+    const cxWorld=px*14, czWorld=-24+py*8;
+    vc.position.x=px*1.6; vc.position.y=1.4-py*.9+scrollN*1.4; vc.position.z=12-scrollN*2.2;
+    vc.lookAt(0,-2.2,-24);
+    spot.position.set(cxWorld,-1.5-py*2,-11); spot.material.opacity=.22+.06*Math.sin(t*1.4);
+    if(!reduced){
+      const a=geo.attributes.position;
+      for(let i=0;i<a.count;i++){
+        const x=a.getX(i), z=a.getZ(i);
+        const wave=Math.sin(x*.23+t*.55)*.62+Math.cos(z*.29+t*.42)*.52+Math.sin((x+z)*.15+t*.3)*.38;
+        const d=Math.hypot(x-cxWorld,z-czWorld);
+        const ripple=Math.sin(d*1.05-t*2.4)*Math.exp(-d*.22)*.75;
+        a.setY(i,wave+ripple);
+      }
+      a.needsUpdate=true;
+      const ap=pg.attributes.position, arr=ap.array;
+      for(let i=0;i<N;i++){arr[i*3+1]+=spd[i];if(arr[i*3+1]>11)arr[i*3+1]=-11}
+      ap.needsUpdate=true;
+      beams.forEach((b,i)=>{b.s.material.opacity=b.base*(.78+.22*Math.sin(t*.7+i))});
+    }
+    vr.render(vs,vc);
+    request();
+  }
+  function request(){if(!vfr&&on&&!document.hidden)vfr=requestAnimationFrame(tick)}
+  addEventListener('resize',resize);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on)request()});
+  resize();
+})();
+})();
+</script>
+</body>
+</html>
